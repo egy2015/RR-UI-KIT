@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id" data-ui="soft" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komponen native · RR UI Kit</title>
+  <link rel="stylesheet" href="../src/legacy/rr.css">
+  <link rel="stylesheet" href="../src/rr-ui.css">
+  <script type="module" src="../src/elements.mjs"></script>
+  <style>
+    main { width: min(560px, calc(100% - 40px)); margin: 48px auto; }
+    form { display: grid; gap: 24px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="rr-eyebrow">RR UI Kit</p>
+  <h1>Komponen native</h1>
+  <form>
+    <rr-dropdown label="Kategori" name="kategori" value="media"
+      options='[{"label":"Media","value":"media"},{"label":"Produktivitas","value":"produktivitas"},{"label":"Interaktif","value":"interaktif"},{"label":"Developer","value":"developer"}]'>
+    </rr-dropdown>
+    <rr-file-input label="Pilih gambar" name="gambar" accept="image/*"></rr-file-input>
+    <button class="rrui-button rrui-button--primary" type="submit">Periksa form</button>
+    <output id="result" aria-live="polite"></output>
+  </form>
+</main>
+<script>
+  document.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    document.querySelector('#result').textContent = `Kategori: ${data.get('kategori')}`;
+  });
+</script>
+</body>
+</html>

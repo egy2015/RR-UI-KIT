@@ -29,6 +29,12 @@ const path = require('node:path');
     await page.setViewportSize({ width: 375, height: 812 });
     await page.screenshot({ path: process.env.MOBILE_SCREENSHOT_PATH || '/tmp/rr-ui-kit-mobile.png', fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'mobile page should not overflow horizontally');
+    await page.goto(pathToFileURL(path.resolve(__dirname, '../examples/native.html')).href);
+    await page.locator('rr-dropdown select').selectOption('developer');
+    assert.equal(await page.locator('rr-dropdown').evaluate(el => el.value), 'developer');
+    await page.locator('rr-file-input input').setInputFiles({ name: 'example.png', mimeType: 'image/png', buffer: Buffer.from('example') });
+    assert.equal(await page.locator('rr-file-input').evaluate(el => el.files[0].name), 'example.png');
+    assert.equal(await page.locator('form').evaluate(form => new FormData(form).get('kategori')), 'developer');
     console.log('Browser smoke test passed: seven styles, two themes, native select and file input, keyboard focus, mobile overflow.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
