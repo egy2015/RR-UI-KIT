@@ -1,0 +1,9 @@
+{
+  "name": "@riburupa/ui-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RibuRupa UI components and compatibility baseline",
+  "files": ["src"],
+  "exports": { "./rr-ui.css": "./src/rr-ui.css", "./legacy.css": "./src/legacy/rr.css" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

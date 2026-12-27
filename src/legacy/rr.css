@@ -1,0 +1,360 @@
+/* RibuRupa neo-brutalism: token & komponen bersama untuk halaman publik Shorten dan Tree.
+   Diselaraskan dengan riburupa.com (ribu-rupa-fe/src/styles.css + neobrutalismcss). */
+:root {
+  color-scheme: dark;
+  --brand: #7c4dff;
+  --brand-light: #b69cff;
+  --lime: #d8ff66;
+  /* Mode gelap: ungu tua lembut, bukan hitam pekat; teks off-white. */
+  --page: #17131f;
+  --surface: #221c2d;
+  --surface-2: #2e2640;
+  --text: #ece6f5;
+  --muted: #b5aac6;
+  --eyebrow: var(--accent-eyebrow-dark, #cbbaff);
+  --line: #0b090f;
+  --ink: #1d1727;
+  --paper: #f8f5fc;
+  --danger: #ff8080;
+  --field: #2a2337;
+  --field-text: #ece6f5;
+  --field-placeholder: #8f84a3;
+  --field-prefix: #3a3050;
+  --field-prefix-text: #cdc3de;
+  --field-error: #4a2630;
+  --shadow: 6px 6px 0 var(--line);
+  --shadow-sm: 4px 4px 0 var(--line);
+  --shadow-press: 2px 2px 0 var(--line);
+  --head: "Lexend Mega", "Public Sans", Arial, sans-serif;
+  --body: "Public Sans", Arial, sans-serif;
+  /* Bentuk komponen. Default neo-brutal; gaya lain (data-ui di <html>, dari pengaturan user) menimpa token ini. */
+  --bw: 3px;
+  --radius: 0;
+  --press: 2px;
+  --btn-case: uppercase;
+  --btn-font: var(--head);
+}
+/* Terang: ikut sistem, kecuali user memilih tema sendiri (data-theme di <html>). */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    /* Mode terang tetap seperti sebelumnya. */
+    color-scheme: light;
+    --page: #f3edff;
+    --surface: #fff;
+    --surface-2: #e9ddff;
+    --text: #17121e;
+    --muted: #655d70;
+    --eyebrow: var(--accent-eyebrow-light, #5b2fc9);
+    --line: #000;
+    --ink: #111;
+    --paper: #fff;
+    --danger: #c42d2d;
+    --field: #fff;
+    --field-text: #111;
+    --field-placeholder: #757575;
+    --field-prefix: #eee6ff;
+    --field-prefix-text: #4b3c66;
+    --field-error: #ffe3e3;
+  }
+}
+:root[data-theme="light"] {
+    /* Mode terang tetap seperti sebelumnya. */
+    color-scheme: light;
+    --page: #f3edff;
+    --surface: #fff;
+    --surface-2: #e9ddff;
+    --text: #17121e;
+    --muted: #655d70;
+    --eyebrow: var(--accent-eyebrow-light, #5b2fc9);
+    --line: #000;
+    --ink: #111;
+    --paper: #fff;
+    --danger: #c42d2d;
+    --field: #fff;
+    --field-text: #111;
+    --field-placeholder: #757575;
+    --field-prefix: #eee6ff;
+    --field-prefix-text: #4b3c66;
+    --field-error: #ffe3e3;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--page); color: var(--text); font: 16px/1.6 var(--body); }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--brand-light); }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { margin: 0; font-family: var(--head); font-weight: 800; letter-spacing: -0.045em; line-height: 1.1; }
+h1 { font-size: clamp(1.9rem, 6vw, 3rem); }
+h2 { font-size: clamp(1.15rem, 3.5vw, 1.5rem); }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+/* Layout */
+.rr-shell { width: min(1080px, 100%); margin: 0 auto; padding: 16px 16px 56px; }
+.rr-narrow { width: min(640px, 100%); margin: 0 auto; }
+.rr-stack { display: grid; gap: 20px; }
+.rr-stack-sm { display: grid; gap: 12px; }
+
+/* Header brand lockup, sama seperti navbar riburupa.com */
+.rr-bar {
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-bottom: clamp(28px, 6vw, 56px); padding: 10px 14px;
+  border: var(--bw) solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm);
+}
+.rr-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.rr-bar > .rr-actions { flex-wrap: nowrap; flex-shrink: 0; margin-left: auto; }
+.rr-brand:hover { color: var(--text); }
+.rr-logo { width: 30px; height: 30px; flex: 0 0 auto; }
+.rr-word { font: 700 1.2rem/1 "Space Grotesk", var(--body); letter-spacing: -0.04em; white-space: nowrap; }
+.rr-word b { color: var(--eyebrow); font-weight: 700; }
+.rr-bar-links { display: flex; gap: 14px; font-size: 0.85rem; font-weight: 800; }
+.rr-bar-links a { text-decoration: none; }
+.rr-bar-links a[aria-current] { text-decoration: underline; }
+
+/* Teks */
+.rr-eyebrow { color: var(--eyebrow); font-size: 0.78rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+.rr-lead { color: var(--muted); font-size: 1.05rem; max-width: 56ch; }
+.rr-muted { color: var(--muted); }
+.rr-small { font-size: 0.85rem; }
+/* Pesan error selalu berbentuk kotak merah, supaya beda dari teks biasa. */
+.rr-error { margin: 0; padding: 10px 12px; border: var(--bw) solid #a11a1a; border-left-width: 8px; border-radius: var(--radius); background: #ffe1e1; color: #7a1010; font-weight: 700; line-height: 1.45; }
+.rr-error:empty { display: none; }
+.rr-alert { margin: 0; padding: 12px 14px; border: var(--bw) solid #8a5a00; border-left-width: 8px; border-radius: var(--radius); background: #fff1c7; color: #5c3b00; font-weight: 700; line-height: 1.45; }
+.rr-alert::before { content: "⚠ "; }
+.rr-alert.danger { border-color: #a11a1a; background: #ffe1e1; color: #7a1010; }
+.rr-alert a { color: inherit; text-decoration: underline; }
+.rr-alert[hidden] { display: none; }
+
+/* Kotak */
+.rr-box { border-radius: var(--radius); border: var(--bw) solid var(--line); background: var(--surface); box-shadow: var(--shadow); padding: clamp(18px, 4vw, 28px); }
+.rr-box-flat { border-radius: var(--radius); border: var(--bw) solid var(--line); background: var(--surface-2); padding: 16px; }
+.rr-box-lime { border-radius: var(--radius); border: var(--bw) solid var(--line); background: var(--lime); color: var(--ink); padding: 16px; box-shadow: var(--shadow-sm); }
+.rr-box-lime a { color: var(--ink); }
+
+.rr-tag {
+  display: inline-block; padding: 4px 8px; border: var(--bw) solid var(--line);
+  background: var(--lime); color: var(--ink); font-size: 0.7rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2;
+}
+.rr-tag.purple { background: var(--brand-light); }
+
+/* Form */
+.rr-form { display: grid; gap: 18px; }
+.rr-field { display: grid; gap: 8px; font-weight: 800; }
+.rr-opt { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+.rr-field > small, .rr-hint { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+.rr-input, .rr-field input:not([type=radio]):not([type=checkbox]):not([type=file]), .rr-field textarea, .rr-field select {
+  width: 100%; min-width: 0; padding: 12px 14px; border: var(--bw) solid var(--line); border-radius: var(--radius);
+  background: var(--field); color: var(--field-text); font: 600 1rem/1.3 var(--body);
+  caret-color: var(--brand-light);
+  box-shadow: var(--shadow-sm); transition: transform 0.1s, box-shadow 0.1s;
+}
+.rr-field input:focus, .rr-field textarea:focus, .rr-input:focus { outline: none; transform: translate(var(--press), var(--press)); box-shadow: var(--shadow-press); }
+.rr-field input:focus-visible, .rr-field textarea:focus-visible, .rr-input:focus-visible { outline: 3px solid var(--eyebrow); outline-offset: 3px; }
+.rr-field textarea { resize: vertical; }
+.rr-field input.taken, .rr-field input:user-invalid { background: var(--field-error); }
+.rr-field input::placeholder, .rr-field textarea::placeholder, .rr-input::placeholder { color: var(--field-placeholder); opacity: 1; }
+
+/* Input dengan prefix, mis. https:// atau tree.riburupa.com/ */
+.rr-prefix { border-radius: var(--radius);
+  display: flex; align-items: stretch; border: var(--bw) solid var(--line); background: var(--field); color: var(--field-text);
+  box-shadow: var(--shadow-sm); font-weight: 600;
+}
+.rr-prefix > span { display: flex; align-items: center; padding: 0 10px 0 12px; background: var(--field-prefix); border-right: var(--bw) solid var(--line); color: var(--field-prefix-text); white-space: nowrap; font-size: 0.9rem; }
+.rr-field .rr-prefix input, .rr-field .rr-prefix input:focus { flex: 1; border: 0 !important; box-shadow: none !important; transform: none !important; padding-left: 8px; }
+.rr-prefix:focus-within { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+/* Tombol */
+.rr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px;
+  padding: 12px 18px; border: var(--bw) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  background: var(--surface-2); color: var(--text); cursor: pointer; text-decoration: none;
+  font: 900 0.85rem/1.2 var(--btn-font); text-transform: var(--btn-case); letter-spacing: -0.02em;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+.rr-btn:hover, .rr-btn:focus-visible { background: var(--brand-light); color: var(--ink); transform: translate(var(--press), var(--press)); box-shadow: var(--shadow-press); }
+.rr-btn:active { transform: translate(calc(var(--press) * 2), calc(var(--press) * 2)); box-shadow: none; }
+.rr-btn:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: var(--shadow-sm); }
+.rr-btn.primary { background: var(--brand); color: var(--accent-text, var(--paper)); }
+.rr-btn.primary:hover, .rr-btn.primary:focus-visible { background: var(--brand-light); color: var(--ink); }
+.rr-btn.lime { background: var(--lime); color: var(--ink); }
+.rr-btn.block { width: 100%; }
+.rr-btn.sm { padding: 8px 10px; font-size: 0.72rem; box-shadow: var(--shadow-sm); }
+.rr-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Pilihan berbentuk kotak (paket, tema) */
+.rr-choices { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; }
+.rr-choice { border-radius: var(--radius); position: relative; display: grid; gap: 4px; padding: 14px; border: var(--bw) solid var(--line); background: var(--surface-2); cursor: pointer; box-shadow: var(--shadow-sm); transition: transform 0.1s, box-shadow 0.1s; }
+.rr-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.rr-choice:has(input:checked) { background: var(--lime); color: var(--ink); transform: translate(var(--press), var(--press)); box-shadow: var(--shadow-press); }
+.rr-choice:has(input:focus-visible) { outline: 3px solid var(--brand-light); outline-offset: 3px; }
+
+/* Field salin (URL hasil) */
+.rr-copy { border-radius: var(--radius); display: flex; border: var(--bw) solid var(--line); background: var(--field); color: var(--field-text); box-shadow: var(--shadow-sm); }
+.rr-copy a { flex: 1; min-width: 0; padding: 12px 14px; font-weight: 700; overflow-wrap: anywhere; color: var(--field-text); }
+.rr-copy .rr-btn { box-shadow: none; border-width: 0 0 0 var(--bw); transform: none; }
+
+.rr-footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+.rr-footer a { font-weight: 800; }
+
+@media (max-width: 560px) {
+  .rr-bar-links { display: none; }
+  .rr-btn { padding: 12px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-btn, .rr-choice { transition: none; }
+}
+
+/* Ringkasan code RR yang sudah dicek (code-gate.js) */
+.code-ok { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+
+/* ---------- 7 gaya tampilan aplikasi (pengaturan user, berlaku di portal, editor Tree, beli paket, PDF) ----------
+   Hanya menimpa token + beberapa detail; halaman publik Tree punya tema sendiri dan tidak memakai ini. */
+:root[data-ui="soft"] { --bw: 1px; --radius: 16px; --press: 0px; --btn-case: none; --head: "Plus Jakarta Sans", "Public Sans", sans-serif; --btn-font: var(--head);
+  --line: color-mix(in srgb, var(--text) 14%, transparent); --shadow: 0 12px 32px rgba(20, 16, 40, 0.14); --shadow-sm: 0 4px 14px rgba(20, 16, 40, 0.1); --shadow-press: 0 2px 6px rgba(20, 16, 40, 0.12); }
+:root[data-ui="soft"] .rr-btn { border-radius: 999px; border-color: transparent; }
+:root[data-ui="glass"] { --bw: 1px; --radius: 18px; --press: 0px; --btn-case: none; --head: "Plus Jakarta Sans", "Public Sans", sans-serif; --btn-font: var(--head);
+  --line: color-mix(in srgb, var(--text) 22%, transparent); --shadow: 0 10px 40px rgba(20, 10, 50, 0.2); --shadow-sm: 0 4px 16px rgba(20, 10, 50, 0.14); --shadow-press: none;
+  --surface: color-mix(in srgb, var(--paper) 14%, transparent); --surface-2: color-mix(in srgb, var(--paper) 10%, transparent); --field: color-mix(in srgb, var(--paper) 10%, transparent); }
+:root[data-ui="glass"] body { background: radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--brand) 45%, transparent), transparent 45%), radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--lime) 30%, transparent), transparent 40%), var(--page); background-attachment: fixed; }
+:root[data-ui="glass"]:is([data-theme="light"]) { --surface: rgba(255, 255, 255, 0.55); --surface-2: rgba(255, 255, 255, 0.4); --field: rgba(255, 255, 255, 0.6); }
+@media (prefers-color-scheme: light) { :root[data-ui="glass"]:not([data-theme="dark"]) { --surface: rgba(255, 255, 255, 0.55); --surface-2: rgba(255, 255, 255, 0.4); --field: rgba(255, 255, 255, 0.6); } }
+:root[data-ui="glass"] :is(.rr-bar, .rr-box, .rr-choice, dialog) { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+:root[data-ui="minimal"] { --bw: 1px; --radius: 6px; --press: 0px; --btn-case: none; --head: "Public Sans", Arial, sans-serif; --btn-font: var(--body);
+  --line: color-mix(in srgb, var(--text) 18%, transparent); --shadow: none; --shadow-sm: none; --shadow-press: none; }
+:root[data-ui="minimal"] h1, :root[data-ui="minimal"] h2 { letter-spacing: -0.02em; }
+:root[data-ui="outline"] { --bw: 2px; --radius: 12px; --press: 0px; --btn-case: none; --head: "Plus Jakarta Sans", "Public Sans", sans-serif; --btn-font: var(--head);
+  --line: var(--text); --shadow: none; --shadow-sm: none; --shadow-press: none; }
+:root[data-ui="outline"] .rr-btn.primary { background: transparent; color: var(--text); }
+:root[data-ui="outline"] .rr-btn:hover { background: var(--text); color: var(--page); }
+:root[data-ui="elegan"] { --bw: 1px; --radius: 2px; --press: 0px; --btn-case: uppercase; --head: "Playfair Display", Georgia, serif; --btn-font: var(--body);
+  --line: color-mix(in srgb, var(--text) 30%, transparent); --shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(0, 0, 0, 0.35); --shadow-sm: none; --shadow-press: none; }
+:root[data-ui="elegan"] h1, :root[data-ui="elegan"] h2 { letter-spacing: 0; font-weight: 700; }
+:root[data-ui="elegan"] .rr-btn { letter-spacing: 0.14em; font-weight: 700; font-size: 0.75rem; }
+:root[data-ui="elegan"] .rr-eyebrow { letter-spacing: 0.3em; }
+:root[data-ui="neon"] { --bw: 2px; --radius: 10px; --press: 0px; --btn-case: none; --head: "Plus Jakarta Sans", "Public Sans", sans-serif; --btn-font: var(--head);
+  --line: var(--brand-light); --shadow: 0 0 0 1px var(--brand), 0 0 24px color-mix(in srgb, var(--brand) 55%, transparent); --shadow-sm: 0 0 14px color-mix(in srgb, var(--brand) 45%, transparent); --shadow-press: 0 0 6px var(--brand); }
+:root[data-ui="neon"] h1 { text-shadow: 0 0 18px color-mix(in srgb, var(--brand-light) 70%, transparent); }
+:root[data-ui="neon"] .rr-btn.primary { box-shadow: 0 0 18px var(--brand); }
+
+/* ---------- Warna aksen aplikasi ---------- */
+:root[data-accent="biru"] { --brand: #2563eb; --brand-light: #93b4ff; --accent-eyebrow-dark: #a9c1ff; --accent-eyebrow-light: #1d4ed8; }
+:root[data-accent="toska"] { --brand: #087569; --brand-light: #5fd4c4; --accent-eyebrow-dark: #8be3d6; --accent-eyebrow-light: #0b6e63; }
+:root[data-accent="hijau"] { --brand: #247536; --brand-light: #7ed48e; --accent-eyebrow-dark: #a3e3ad; --accent-eyebrow-light: #236b30; }
+:root[data-accent="oranye"] { --brand: #c9500e; --brand-light: #ffa36b; --accent-eyebrow-dark: #ffbf94; --accent-eyebrow-light: #a8420b; }
+:root[data-accent="merah"] { --brand: #d23a40; --brand-light: #ff8a8e; --accent-eyebrow-dark: #ffaaad; --accent-eyebrow-light: #b42328; }
+:root[data-accent="pink"] { --brand: #c2307b; --brand-light: #f68cc0; --accent-eyebrow-dark: #f8a9d0; --accent-eyebrow-light: #a3226a; }
+:root[data-accent="abu"] { --brand: #475569; --brand-light: #a7b4c6; --accent-eyebrow-dark: #c3ccd8; --accent-eyebrow-light: #334155; }
+
+:root[data-accent="custom"] {
+  --brand: var(--custom-accent, #7c4dff);
+  --brand-light: color-mix(in srgb, var(--brand) 43%, white);
+  --accent-eyebrow-light: color-mix(in srgb, var(--brand) 42%, black);
+  --accent-eyebrow-dark: color-mix(in srgb, var(--brand) 48%, white);
+}
+:root[data-accent] {
+  --lime: var(--brand-light);
+  accent-color: var(--brand);
+}
+:root[data-accent="oranye"] { --accent-text: #000; }
+:root:is([data-accent="toska"], [data-accent="hijau"]) {
+  --accent-text: #fff;
+}
+:root[data-accent][data-ui="outline"] .rr-btn.primary {
+  border-color: var(--eyebrow);
+  color: var(--eyebrow);
+}
+:root[data-accent][data-ui="outline"] .rr-btn.primary:is(:hover, :focus-visible) {
+  background: var(--brand-light);
+  color: var(--ink);
+}
+
+[data-accent] .rr-bar-links a:is(:hover, [aria-current]), [data-accent] .rr-footer a:hover {
+  color: var(--eyebrow);
+}
+[data-accent] :focus-visible { outline-color: var(--eyebrow); }
+:root[data-accent] .rr-btn:is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]) {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:root:is([data-accent="toska"], [data-accent="hijau"]) .rr-btn:is(.primary:hover, .primary:focus-visible, [aria-pressed="true"], [aria-current="page"], [aria-selected="true"]) {
+  background: var(--accent-eyebrow-light);
+  color: var(--accent-text);
+}
+
+/* Permukaan aplikasi mengikuti aksen. Halaman publik Tree tidak memuat prefs.js. */
+:root[data-palette] {
+  --palette-base: #101012;
+  --palette-fill: #151518;
+  --palette-weight: 13%;
+  --page: color-mix(in srgb, var(--brand) 4%, var(--palette-base));
+  --surface: color-mix(in srgb, var(--brand) 7%, var(--palette-fill));
+  --surface-2: color-mix(in srgb, var(--brand) var(--palette-weight), var(--palette-fill));
+  --field: var(--surface);
+  --field-prefix: var(--surface-2);
+  --field-prefix-text: var(--text);
+  --field-placeholder: var(--muted);
+}
+@media (prefers-color-scheme: light) {
+  :root[data-palette]:not([data-theme="dark"]) {
+    --palette-base: #fafafa;
+    --palette-fill: #fff;
+    --palette-weight: 10%;
+  }
+}
+:root[data-palette][data-theme="light"] {
+  --palette-base: #fafafa;
+  --palette-fill: #fff;
+  --palette-weight: 10%;
+}
+:root[data-palette][data-ui="glass"] {
+  --surface: color-mix(in srgb, var(--palette-fill) 86%, transparent);
+  --surface-2: color-mix(in srgb, var(--brand) var(--palette-weight), var(--surface));
+  --field: var(--surface);
+}
+:root[data-palette]:is([data-ui="soft"], [data-ui="glass"], [data-ui="minimal"], [data-ui="elegan"]) {
+  --line: color-mix(in srgb, var(--eyebrow) 32%, var(--palette-base));
+}
+:root[data-palette][data-ui="glass"] body {
+  background-image: radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 50%);
+}
+
+/* ---------- Font pilihan user (data-font), menimpa font bawaan gaya ---------- */
+:root[data-font="jakarta"] { --head: "Plus Jakarta Sans", sans-serif; --body: "Plus Jakarta Sans", sans-serif; }
+:root[data-font="poppins"] { --head: "Poppins", sans-serif; --body: "Poppins", sans-serif; }
+:root[data-font="grotesk"] { --head: "Space Grotesk", sans-serif; --body: "Public Sans", Arial, sans-serif; }
+:root[data-font="serif"] { --head: "Playfair Display", Georgia, serif; --body: "Public Sans", Arial, sans-serif; }
+:root[data-font="rounded"] { --head: "Nunito", sans-serif; --body: "Nunito", sans-serif; }
+:root[data-font="mono"] { --head: "JetBrains Mono", ui-monospace, monospace; --body: "JetBrains Mono", ui-monospace, monospace; }
+:root[data-font] h1, :root[data-font] h2 { letter-spacing: -0.02em; }
+
+/* ---------- Color picker (color.js) ---------- */
+.cp { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px; border: var(--bw) solid var(--line); background: var(--surface-2); }
+.cp-wheel {
+  position: relative; width: 160px; aspect-ratio: 1; border: var(--bw) solid var(--line); border-radius: 50%; cursor: crosshair; touch-action: none;
+  background: radial-gradient(circle closest-side, #fff, rgba(255, 255, 255, 0)), conic-gradient(from 90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.cp-dark { position: absolute; inset: 0; border-radius: 50%; background: var(--line); pointer-events: none; }
+.cp-knob { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 3px solid var(--paper); border-radius: 50%; box-shadow: 0 0 0 2px var(--line); pointer-events: none; }
+.cp-side { display: grid; gap: 10px; min-width: 0; }
+.cp-range { display: grid; gap: 4px; font-size: 0.8rem; font-weight: 800; }
+.cp-range input { width: 100%; height: 16px; margin: 0; -webkit-appearance: none; appearance: none; border: 2px solid var(--line); cursor: pointer; }
+.cp-hue { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.cp-val { background: linear-gradient(90deg, var(--line), var(--cp-hue, #f00)); }
+.cp-alpha { background: linear-gradient(90deg, transparent, var(--cp-color, var(--line))), repeating-conic-gradient(#ccc 0 25%, var(--paper) 0 50%) 0 0 / 10px 10px; }
+.cp-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; border: var(--bw) solid var(--line); background: var(--paper); }
+.cp-range input::-moz-range-thumb { width: 10px; height: 18px; border: var(--bw) solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.cp-row { display: flex; gap: 8px; align-items: center; }
+.cp-swatch { width: 38px; height: 38px; flex: 0 0 auto; border: var(--bw) solid var(--line); }
+.cp-hex { font-family: ui-monospace, monospace !important; text-transform: lowercase; box-shadow: var(--shadow-sm) !important; }
+
+@media (max-width: 560px) {
+  .cp { grid-template-columns: 1fr; justify-items: center; }
+  .cp-side { width: 100%; }
+}
+

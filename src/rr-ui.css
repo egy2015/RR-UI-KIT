@@ -1,0 +1,30 @@
+/* RR UI components. No global reset; values inherit portal preferences when present. */
+.rrui-field { display: grid; min-width: 0; gap: 8px; color: var(--text, #17121e); font-family: var(--body, system-ui, sans-serif); }
+.rrui-label { font-size: .875rem; font-weight: 800; }
+.rrui-hint { color: var(--muted, #655d70); font-size: .875rem; }
+.rrui-control {
+  box-sizing: border-box; display: block; width: 100%; min-width: 0; min-height: 48px;
+  border: var(--bw, 3px) solid var(--line, #111); border-radius: var(--radius, 0);
+  background-color: var(--field, #fff); color: var(--field-text, #17121e);
+  font: 600 1rem/1.4 var(--body, system-ui, sans-serif); box-shadow: var(--shadow-sm, 4px 4px 0 #111);
+}
+.rrui-control:focus-visible { outline: 3px solid var(--eyebrow, #5b2fc9); outline-offset: 3px; }
+.rrui-control:disabled { opacity: .55; cursor: not-allowed; }
+.rrui-control[aria-invalid="true"] { border-color: #b42318; }
+.rrui-control.rrui-select { padding: .7rem 2.75rem .7rem .875rem; appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 7 6 6 6-6' fill='none' stroke='%23887a9e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .875rem center; background-size: 1.25rem; }
+.rrui-select option { color: #17121e; background: #fff; }
+.rrui-control.rrui-file { padding: .35rem; cursor: pointer; }
+.rrui-file::file-selector-button { min-height: 36px; margin-inline-end: .75rem; padding: .45rem .75rem; border: 0; border-radius: max(0px, calc(var(--radius, 0px) - 3px)); background: var(--brand, #7c4dff); color: var(--accent-text, #fff); font: 700 .875rem/1.2 var(--body, system-ui, sans-serif); cursor: pointer; }
+.rrui-file:disabled::file-selector-button { cursor: not-allowed; }
+.rrui-input { padding: .7rem .875rem; }
+.rrui-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .7rem 1rem; border: var(--bw, 3px) solid var(--line, #111); border-radius: var(--radius, 0); background: var(--surface-2, #e9ddff); color: var(--text, #17121e); box-shadow: var(--shadow-sm, 4px 4px 0 #111); font: 800 .875rem/1.2 var(--btn-font, system-ui, sans-serif); text-transform: var(--btn-case, none); cursor: pointer; text-decoration: none; }
+.rrui-button--primary { background: var(--brand, #7c4dff); color: var(--accent-text, #fff); }
+.rrui-button:hover:not(:disabled) { filter: brightness(1.08); }
+.rrui-button:focus-visible { outline: 3px solid var(--eyebrow, #5b2fc9); outline-offset: 3px; }
+.rrui-button:disabled { opacity: .55; cursor: not-allowed; }
+.rrui-button--icon { width: 44px; padding: 0; }
+.rrui-card { box-sizing: border-box; min-width: 0; padding: 1.25rem; border: var(--bw, 3px) solid var(--line, #111); border-radius: var(--radius, 0); background: var(--surface, #fff); color: var(--text, #17121e); box-shadow: var(--shadow, 6px 6px 0 #111); }
+@media (max-width: 480px) { .rrui-file::file-selector-button { margin-inline-end: .5rem; padding-inline: .5rem; } }
+@media (prefers-reduced-motion: reduce) { .rrui-button, .rrui-control { transition: none; } }
