@@ -6,6 +6,8 @@ Komponen CSS bersama untuk RibuRupa, dimulai dari form yang nyaman digunakan dan
 
 Muat `src/rr-ui.css` setelah stylesheet aplikasi. Komponen memakai variabel portal seperti `--brand`, `--field`, `--bw`, `--radius`, dan `--body`; tanpa variabel tersebut tersedia nilai bawaan. CSS komponen tidak mengubah elemen HTML global dan tidak menyediakan perilaku JavaScript.
 
+Baseline ini baru ditujukan untuk portal. CMS memakai token yang berbeda: contohnya `--line` di CMS berisi deklarasi border lengkap, sedangkan portal memakainya sebagai warna. Jangan muat komponen ini langsung di CMS sebelum ada adapter token dan pengujian agar border serta tema tetap benar.
+
 ```html
 <div class="rrui-field">
   <label class="rrui-label" for="category">Kategori</label>
