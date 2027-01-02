@@ -128,6 +128,30 @@ export function registerRrElements(registry = globalThis.customElements) {
     }
     registry.define('rr-file-input', RrFileInput);
   }
+
+  // Markup tab ditulis di HTML (role tablist/tab/tabpanel); elemen ini hanya menambah klik dan panah keyboard.
+  if (!registry.get('rr-tabs')) {
+    registry.define('rr-tabs', class RrTabs extends HTMLElement {
+      connectedCallback() { this.onclick = this.onkeydown = event => this._handle(event); }
+      _handle(event) {
+        const current = event.target.closest('[role="tab"]');
+        if (!current) return;
+        const tabs = [...this.querySelectorAll('[role="tab"]')];
+        const index = tabs.indexOf(current);
+        const next = event.type === 'click' ? index : {
+          ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        tabs.forEach((tab, i) => {
+          tab.setAttribute('aria-selected', String(i === next));
+          tab.tabIndex = i === next ? 0 : -1;
+          document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== next;
+        });
+        tabs[next].focus();
+      }
+    });
+  }
 }
 
 registerRrElements();

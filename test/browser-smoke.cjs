@@ -28,7 +28,7 @@ const server = http.createServer((req, res) => {
       });
     });
     await page.goto(`${base}/examples/index.html`);
-    assert.equal(await page.locator('.component').count(), 5);
+    assert.equal(await page.locator('.component').count(), 26);
     await page.locator('#dropdown-tab-0').focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#dropdown-tab-1').getAttribute('aria-selected'), 'true');
@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#dropdown-tab-2').click();
     await page.locator('#dropdown-panel-2 [data-copy]').click();
     assert.match(await page.evaluate(() => window.__rrCopied), /<RrDropdown/);
-    assert.equal(await page.locator('#dropdown .copy-status').textContent(), 'Kode berhasil disalin.');
+    assert.equal(await page.locator('#dropdown .copy-status').textContent(), 'Berhasil disalin.');
     for (const theme of ['light', 'dark']) for (const style of ['brutal', 'soft', 'glass', 'minimal', 'outline', 'elegan', 'neon']) {
       await page.selectOption('#theme', theme);
       await page.selectOption('#style', style);

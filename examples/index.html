@@ -1,74 +1,165 @@
 <!doctype html>
-<html lang="id" data-ui="brutal" data-theme="light">
+<html lang="id" data-ui="brutal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RR UI Kit — Komponen</title>
+<title>RR UI Kit: komponen RibuRupa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237c4dff' stroke='%23000' stroke-width='4' d='M4 4h24v24H4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@800;900&family=Public+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Playfair+Display:wght@700;800&display=swap">
 <link rel="stylesheet" href="../src/legacy/rr.css">
 <link rel="stylesheet" href="../src/rr-ui.css">
+<script type="module" src="../src/elements.mjs"></script>
 <style>
-html { scroll-behavior: smooth; }
-.demo { max-width: 980px; margin: 0 auto; padding: clamp(20px,5vw,60px) 20px; }
+html { scroll-behavior:smooth; scroll-padding-top:20px; }
+.demo { max-width:1180px; margin:0 auto; padding:clamp(20px,5vw,60px) 20px; }
 .demo-header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; align-items:end; margin-bottom:32px; }
 .demo-header h1 { margin:12px 0; }
 .demo-header p { max-width:56ch; color:var(--muted); }
 .demo-switches { display:flex; flex-wrap:wrap; gap:14px; }
-.demo-switches .rrui-field { min-width:140px; }
-.intro { margin: 0 0 28px; padding: 14px 16px; border-left: 4px solid var(--eyebrow); background:var(--surface-2); overflow-wrap:anywhere; }
-.components { display:grid; gap:36px; }
+.demo-switches .rrui-field { flex:1; min-width:165px; }
+.intro { margin:0 0 28px; padding:14px 16px; border-left:4px solid var(--eyebrow); background:var(--surface-2); overflow-wrap:anywhere; }
+.layout { display:grid; grid-template-columns:minmax(0,1fr); gap:28px; align-items:start; }
+.toc ul { margin:0; list-style:none; }
+.toc ul ul { padding:0; }
+.toc li li a { display:block; padding:.25rem 0; text-decoration:none; }
+.toc li li a:hover { color:var(--eyebrow); text-decoration:underline; }
+.toc > .rrui-details > ul { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:16px; }
+@media(min-width:1000px) {
+  .layout { grid-template-columns:220px minmax(0,1fr); gap:40px; }
+  .toc { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; }
+  .toc > .rrui-details > ul { grid-template-columns:1fr; }
+}
+.components { display:grid; grid-template-columns:minmax(0,1fr); gap:36px; }
+.components > h2 { padding-top:12px; border-top:var(--bw) solid var(--rrui-field-line); }
 .component { min-width:0; }
-.component h2 { margin:0 0 8px; }
+.component h3 { margin:0 0 8px; }
 .component-desc { color:var(--muted); margin:0 0 16px; }
-.preview { border:var(--bw) solid var(--line); border-radius:var(--radius); background:var(--surface); padding:20px; }
-.section-label { color:var(--muted); font:800 .72rem/1.3 var(--body); text-transform:uppercase; letter-spacing:.08em; }
-.preview-content { max-width:480px; margin:16px 0 4px; }
-.demo-state { margin-top: 22px; }
-.demo-card { max-width:380px; }
-.demo-card h3 { margin:0 0 10px; }
-.demo-actions { display:flex; gap:14px; flex-wrap:wrap; }
-.code-area { margin-top:12px; min-width:0; border:var(--bw) solid var(--line); border-radius:var(--radius); overflow:hidden; }
+.preview-content { border:var(--bw) solid var(--line); border-radius:var(--radius); background:var(--surface); padding:20px; }
+.preview-content > * { max-width:520px; }
+.preview-content h4 { margin:0 0 10px; font-size:1.15rem; }
+.type-head { font:800 clamp(1.6rem,5vw,2.4rem)/1.1 var(--head); letter-spacing:-.045em; }
+.swatches { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:14px; max-width:none; }
+.swatches span { display:block; height:48px; margin-bottom:6px; border:2px solid var(--rrui-field-line); }
+.code-area { margin-top:12px; border:var(--bw) solid var(--line); border-radius:var(--radius); overflow:hidden; }
 .code-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:var(--surface-2); }
-.code-tabs { display:flex; flex-wrap:wrap; gap:6px; }
-.code-tab,.copy-button { min-height:38px; padding:8px 12px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--text); font:700 .82rem var(--body); cursor:pointer; }
-.code-tab[aria-selected="true"] { background:var(--brand); color:var(--accent-text, #fff); }
-.code-tab:focus-visible,.copy-button:focus-visible { outline:3px solid var(--eyebrow); outline-offset:2px; }
-.code-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 16px; background:#1d1727; color:#f8f5fc; font:.8rem var(--body); }
-.copy-button { background:#f8f5fc; color:#1d1727; border-color:#f8f5fc; }
+.code-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 16px; background:#1d1727; color:#f8f5fc; }
+.copy-button { min-height:44px; padding:8px 14px; border:0; border-radius:var(--radius); background:#f8f5fc; color:#1d1727; font:700 .875rem var(--body); cursor:pointer; }
 pre { margin:0; padding:16px; overflow:auto; background:#1d1727; color:#f8f5fc; font:.875rem/1.65 ui-monospace,monospace; tab-size:2; }
-.copy-status { min-height:1.4em; margin:8px 0 0; color:var(--muted); font-size:.85rem; }
+.copy-button:focus-visible, pre:focus-visible { outline:3px solid #d8ff66; outline-offset:-4px; }
+.copy-status { min-height:1.4em; margin:8px 0 0; color:var(--muted); font-size:.875rem; }
 footer { margin-top:40px; color:var(--muted); }
-@media(max-width:600px) { .demo-switches { width:100%; } .demo-switches .rrui-field { flex:1; min-width:120px; } .preview { padding:16px; } }
+@media(max-width:600px) { .demo-switches { width:100%; } .preview-content { padding:16px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body><main class="demo">
 <header class="demo-header">
-  <div><span class="rr-eyebrow">RibuRupa · Design system</span><h1>RR UI Kit</h1><p>Pratinjau komponen dan salin kode untuk proyekmu.</p></div>
+  <div><span class="rr-eyebrow">RibuRupa · Design system</span><h1>RR UI Kit</h1><p>Lihat komponen, lalu salin kodenya untuk proyekmu.</p></div>
   <div class="demo-switches">
     <div class="rrui-field"><label class="rrui-label" for="style">Gaya</label><select class="rrui-control rrui-select" id="style"><option value="brutal">Neo-brutal</option><option value="soft">Lembut</option><option value="glass">Kaca</option><option value="minimal">Minimalis</option><option value="outline">Garis</option><option value="elegan">Elegan</option><option value="neon">Neon</option></select></div>
-    <div class="rrui-field"><label class="rrui-label" for="theme">Tema</label><select class="rrui-control rrui-select" id="theme"><option value="light">Terang</option><option value="dark">Gelap</option></select></div>
+    <div class="rrui-field"><label class="rrui-label" for="theme">Tema</label><select class="rrui-control rrui-select" id="theme"><option value="">Ikut sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></div>
     <div class="rrui-field"><label class="rrui-label" for="accent">Aksen</label><select class="rrui-control rrui-select" id="accent"><option value="">Ungu</option><option value="biru">Biru</option><option value="toska">Toska</option><option value="hijau">Hijau</option><option value="oranye">Oranye</option><option value="merah">Merah</option><option value="pink">Pink</option><option value="abu">Abu</option></select></div>
   </div>
 </header>
 <p class="intro">Untuk HTML, salin <code>rr-ui.css</code> dan <code>elements.mjs</code> ke proyek lalu sesuaikan path. Package Vue belum diterbitkan ke npm; gunakan repo sebagai dependency lokal atau Git. Pilihan gaya mengikuti token portal RibuRupa.</p>
-<div class="components">
-<section class="component" id="dropdown"><h2>Dropdown</h2><p class="component-desc">Pilih satu opsi dari daftar.</p><div class="preview" aria-label="Preview Dropdown"><span class="section-label">Preview</span><div class="preview-content"><div class="rrui-field"><label class="rrui-label" for="example-select">Kategori</label><select class="rrui-control rrui-select" id="example-select" name="kategori"><option value="media">Media</option><option value="produktivitas">Produktivitas</option><option value="developer">Developer</option></select></div><div class="rrui-field demo-state"><label class="rrui-label" for="disabled-select">Dropdown nonaktif</label><select class="rrui-control rrui-select" id="disabled-select" disabled><option>Belum tersedia</option></select></div></div></div><div class="code-area"><div class="code-toolbar"><span class="section-label">Contoh kode</span><div class="code-tabs" role="tablist" aria-label="Format kode Dropdown"><button type="button" class="code-tab" role="tab" id="dropdown-tab-0" aria-controls="dropdown-panel-0" aria-selected="true" tabindex="0">HTML</button><button type="button" class="code-tab" role="tab" id="dropdown-tab-1" aria-controls="dropdown-panel-1" aria-selected="false" tabindex="-1">Web Component</button><button type="button" class="code-tab" role="tab" id="dropdown-tab-2" aria-controls="dropdown-panel-2" aria-selected="false" tabindex="-1">Vue</button></div></div><div role="tabpanel" id="dropdown-panel-0" aria-labelledby="dropdown-tab-0" ><div class="code-head"><span>HTML</span><button type="button" class="copy-button" data-copy="dropdown-code-0" aria-label="Salin kode Dropdown HTML" title="Salin kode Dropdown HTML">Salin</button></div><pre><code id="dropdown-code-0">&lt;link rel=&quot;stylesheet&quot; href=&quot;./rr-ui.css&quot;&gt;
+<div class="layout">
+  <nav class="toc" aria-label="Daftar komponen"><details class="rrui-details"><summary>Daftar komponen</summary><ul><li><b>Dasar</b><ul><li><a href="#warna">Warna</a></li><li><a href="#huruf">Huruf</a></li></ul></li><li><b>Form</b><ul><li><a href="#input">Text input</a></li><li><a href="#textarea">Textarea</a></li><li><a href="#dropdown">Dropdown</a></li><li><a href="#pilihan">Checkbox dan radio</a></li><li><a href="#kartu-pilihan">Kartu pilihan</a></li><li><a href="#awalan">Input dengan awalan</a></li><li><a href="#cari">Pencarian</a></li><li><a href="#file">File input</a></li><li><a href="#drop">Area unggah</a></li><li><a href="#geser">Geser dan warna</a></li></ul></li><li><b>Aksi</b><ul><li><a href="#button">Button</a></li><li><a href="#salin">Salin tautan</a></li></ul></li><li><b>Pesan</b><ul><li><a href="#alert">Alert</a></li><li><a href="#toast">Toast</a></li><li><a href="#dialog">Dialog</a></li><li><a href="#progress">Progress</a></li><li><a href="#tag">Tag dan status</a></li></ul></li><li><b>Navigasi</b><ul><li><a href="#navbar">Navbar</a></li><li><a href="#crumbs">Breadcrumb</a></li><li><a href="#tabs">Tab</a></li></ul></li><li><b>Isi</b><ul><li><a href="#card">Card</a></li><li><a href="#daftar">Daftar dan keadaan kosong</a></li><li><a href="#tabel">Tabel</a></li><li><a href="#details">Buka tutup</a></li></ul></li></ul></details></nav>
+  <div class="components">
+    <h2>Dasar</h2>
+    <section class="component" id="warna" data-no-code>
+      <h3>Warna</h3><p class="component-desc">Semua komponen memakai token ini, jadi ikut berubah saat gaya, tema, atau aksen diganti.</p>
+      <div class="preview-content">
+        <div class="swatches">
+          <div><span style="background:var(--brand)"></span><code>--brand</code></div>
+          <div><span style="background:var(--brand-light)"></span><code>--brand-light</code></div>
+          <div><span style="background:var(--lime)"></span><code>--lime</code></div>
+          <div><span style="background:var(--page)"></span><code>--page</code></div>
+          <div><span style="background:var(--surface)"></span><code>--surface</code></div>
+          <div><span style="background:var(--surface-2)"></span><code>--surface-2</code></div>
+          <div><span style="background:var(--text)"></span><code>--text</code></div>
+          <div><span style="background:var(--muted)"></span><code>--muted</code></div>
+          <div><span style="background:var(--danger)"></span><code>--danger</code></div>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="huruf" data-no-code>
+      <h3>Huruf</h3><p class="component-desc">Satu judul utama per halaman; urutan judul tidak melompat.</p>
+      <div class="preview-content">
+        <div class="rrui-stack">
+          <p class="rr-eyebrow">Teks pembuka</p>
+          <p class="type-head">Judul halaman</p>
+          <p>Teks isi, 16 px. Cukup besar untuk dibaca di HP tanpa diperbesar.</p>
+          <p class="rrui-hint">Teks bantuan, 14 px. Jangan lebih kecil dari ini untuk kalimat.</p>
+        </div>
+      </div>
+    </section>
+    <h2>Form</h2>
+    <section class="component" id="input">
+      <h3>Text input</h3><p class="component-desc">Label selalu terlihat. Pesan salah ditulis di bawah kolom, bukan hanya lewat warna.</p>
+      <div class="preview-content">
+        <div class="rrui-stack">
+          <div class="rrui-field">
+            <label class="rrui-label" for="demo-name">Nama</label>
+            <input class="rrui-control rrui-input" id="demo-name" name="nama" autocomplete="name" placeholder="Nama website">
+          </div>
+          <div class="rrui-field">
+            <label class="rrui-label" for="demo-email">Email</label>
+            <input class="rrui-control rrui-input" id="demo-email" name="email" type="email" value="nama@contoh" aria-invalid="true" aria-describedby="demo-email-error">
+            <span class="rrui-error" id="demo-email-error">Email belum lengkap. Contoh: nama@contoh.com</span>
+          </div>
+          <div class="rrui-field">
+            <label class="rrui-label" for="demo-date">Tanggal acara</label>
+            <input class="rrui-control rrui-input" id="demo-date" name="tanggal" type="date">
+          </div>
+          <div class="rrui-field">
+            <label class="rrui-label" for="demo-off">Kolom nonaktif</label>
+            <input class="rrui-control rrui-input" id="demo-off" value="Belum bisa diubah" disabled>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="textarea">
+      <h3>Textarea</h3><p class="component-desc">Untuk teks panjang; tingginya bisa ditarik.</p>
+      <div class="preview-content">
+        <div class="rrui-field">
+          <label class="rrui-label" for="demo-note">Catatan</label>
+          <textarea class="rrui-control rrui-textarea" id="demo-note" name="catatan" aria-describedby="demo-note-hint"></textarea>
+          <small class="rrui-hint" id="demo-note-hint">Maksimal 500 karakter.</small>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="dropdown">
+      <h3>Dropdown</h3><p class="component-desc">Pilih satu opsi dari daftar.</p>
+      <div class="preview-content">
+        <div class="rrui-stack">
+          <div class="rrui-field">
+            <label class="rrui-label" for="example-select">Kategori</label>
+            <select class="rrui-control rrui-select" id="example-select" name="kategori">
+              <option value="media">Media</option>
+              <option value="produktivitas">Produktivitas</option>
+              <option value="developer">Developer</option>
+            </select>
+          </div>
+          <div class="rrui-field">
+            <label class="rrui-label" for="disabled-select">Dropdown nonaktif</label>
+            <select class="rrui-control rrui-select" id="disabled-select" disabled>
+              <option>Belum tersedia</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <template data-code="Web Component">&lt;link rel="stylesheet" href="./rr-ui.css"&gt;
 
-&lt;div class=&quot;rrui-field&quot;&gt;
-  &lt;label class=&quot;rrui-label&quot; for=&quot;kategori&quot;&gt;Kategori&lt;/label&gt;
-  &lt;select class=&quot;rrui-control rrui-select&quot; id=&quot;kategori&quot; name=&quot;kategori&quot;&gt;
-    &lt;option value=&quot;media&quot;&gt;Media&lt;/option&gt;
-    &lt;option value=&quot;developer&quot;&gt;Developer&lt;/option&gt;
-  &lt;/select&gt;
-&lt;/div&gt;</code></pre></div><div role="tabpanel" id="dropdown-panel-1" aria-labelledby="dropdown-tab-1" hidden><div class="code-head"><span>Web Component</span><button type="button" class="copy-button" data-copy="dropdown-code-1" aria-label="Salin kode Dropdown Web Component" title="Salin kode Dropdown Web Component">Salin</button></div><pre><code id="dropdown-code-1">&lt;link rel=&quot;stylesheet&quot; href=&quot;./rr-ui.css&quot;&gt;
-
-&lt;script type=&quot;module&quot; src=&quot;./elements.mjs&quot;&gt;&lt;/script&gt;
+&lt;script type="module" src="./elements.mjs"&gt;&lt;/script&gt;
 &lt;rr-dropdown
-  label=&quot;Kategori&quot;
-  name=&quot;kategori&quot;
-  value=&quot;media&quot;
-  options='[{&quot;label&quot;:&quot;Media&quot;,&quot;value&quot;:&quot;media&quot;},{&quot;label&quot;:&quot;Developer&quot;,&quot;value&quot;:&quot;developer&quot;}]'&gt;
-&lt;/rr-dropdown&gt;</code></pre></div><div role="tabpanel" id="dropdown-panel-2" aria-labelledby="dropdown-tab-2" hidden><div class="code-head"><span>Vue</span><button type="button" class="copy-button" data-copy="dropdown-code-2" aria-label="Salin kode Dropdown Vue" title="Salin kode Dropdown Vue">Salin</button></div><pre><code id="dropdown-code-2">&lt;script setup&gt;
+  label="Kategori"
+  name="kategori"
+  value="media"
+  options='[{"label":"Media","value":"media"},{"label":"Developer","value":"developer"}]'&gt;
+&lt;/rr-dropdown&gt;</template>
+      <template data-code="Vue">&lt;script setup&gt;
 import { ref } from 'vue';
 import { RrDropdown } from '@riburupa/ui-kit/vue';
 import '@riburupa/ui-kit/rr-ui.css';
@@ -81,19 +172,82 @@ const options = [
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;RrDropdown v-model=&quot;kategori&quot; label=&quot;Kategori&quot; name=&quot;kategori&quot; :options=&quot;options&quot; /&gt;
-&lt;/template&gt;</code></pre></div></div><p class="copy-status" role="status" aria-live="polite"></p></section>
-<section class="component" id="file"><h2>File input</h2><p class="component-desc">Pilih file dari perangkat.</p><div class="preview" aria-label="Preview File input"><span class="section-label">Preview</span><div class="preview-content"><div class="rrui-field"><label class="rrui-label" for="example-file">Unggah gambar</label><input class="rrui-control rrui-file" id="example-file" type="file" name="gambar" accept="image/*"><small class="rrui-hint">Pilih gambar dari perangkat.</small></div><div class="rrui-field demo-state"><label class="rrui-label" for="disabled-file">Unggah nonaktif</label><input class="rrui-control rrui-file" id="disabled-file" type="file" disabled></div></div></div><div class="code-area"><div class="code-toolbar"><span class="section-label">Contoh kode</span><div class="code-tabs" role="tablist" aria-label="Format kode File input"><button type="button" class="code-tab" role="tab" id="file-tab-0" aria-controls="file-panel-0" aria-selected="true" tabindex="0">HTML</button><button type="button" class="code-tab" role="tab" id="file-tab-1" aria-controls="file-panel-1" aria-selected="false" tabindex="-1">Web Component</button><button type="button" class="code-tab" role="tab" id="file-tab-2" aria-controls="file-panel-2" aria-selected="false" tabindex="-1">Vue</button></div></div><div role="tabpanel" id="file-panel-0" aria-labelledby="file-tab-0" ><div class="code-head"><span>HTML</span><button type="button" class="copy-button" data-copy="file-code-0" aria-label="Salin kode File input HTML" title="Salin kode File input HTML">Salin</button></div><pre><code id="file-code-0">&lt;link rel=&quot;stylesheet&quot; href=&quot;./rr-ui.css&quot;&gt;
+  &lt;RrDropdown v-model="kategori" label="Kategori" name="kategori" :options="options" /&gt;
+&lt;/template&gt;</template>
+    </section>
+    <section class="component" id="pilihan">
+      <h3>Checkbox dan radio</h3><p class="component-desc">Checkbox untuk banyak pilihan, radio untuk satu pilihan.</p>
+      <div class="preview-content">
+        <div class="rrui-stack">
+          <fieldset class="rrui-fieldset">
+            <legend class="rrui-label">Kirim lewat</legend>
+            <label class="rrui-check"><input type="checkbox" name="kirim" value="email" checked> Email</label>
+            <label class="rrui-check"><input type="checkbox" name="kirim" value="wa"> WhatsApp</label>
+            <label class="rrui-check"><input type="checkbox" name="kirim" value="sms" disabled> SMS (belum tersedia)</label>
+          </fieldset>
+          <fieldset class="rrui-fieldset">
+            <legend class="rrui-label">Ukuran kertas</legend>
+            <label class="rrui-check"><input type="radio" name="kertas" value="a4" checked> A4</label>
+            <label class="rrui-check"><input type="radio" name="kertas" value="f4"> F4</label>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="kartu-pilihan">
+      <h3>Kartu pilihan</h3><p class="component-desc">Untuk paket atau fitur yang butuh penjelasan singkat.</p>
+      <div class="preview-content">
+        <fieldset class="rrui-fieldset">
+          <legend class="rrui-label">Nominal top-up</legend>
+          <label class="rrui-check rrui-check--card"><input type="radio" name="nominal" value="rp20" checked><span>Rp20.000<small>20 RR-P</small></span></label>
+          <label class="rrui-check rrui-check--card"><input type="radio" name="nominal" value="rp50"><span>Rp50.000<small>50 RR-P</small></span></label>
+        </fieldset>
+      </div>
+    </section>
+    <section class="component" id="awalan">
+      <h3>Input dengan awalan</h3><p class="component-desc">Bagian alamat yang tetap tidak perlu diketik ulang.</p>
+      <div class="preview-content">
+        <div class="rrui-field">
+          <label class="rrui-label" for="demo-slug">Alamat Tree</label>
+          <div class="rrui-control rrui-group">
+            <span id="demo-slug-prefix">tree.riburupa.com/</span>
+            <input id="demo-slug" name="slug" placeholder="nama-kamu" aria-describedby="demo-slug-prefix">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="cari">
+      <h3>Pencarian</h3><p class="component-desc">Hasil berubah saat diketik; jumlah hasil ditulis di elemen status.</p>
+      <div class="preview-content">
+        <div class="rrui-field">
+          <label class="rrui-label" for="demo-search">Cari converter</label>
+          <div class="rrui-control rrui-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="demo-search" type="search" placeholder="Contoh: PDF">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="file">
+      <h3>File input</h3><p class="component-desc">Pilih file dari perangkat. Bahasa tombolnya mengikuti browser.</p>
+      <div class="preview-content">
+        <div class="rrui-stack">
+          <div class="rrui-field">
+            <label class="rrui-label" for="example-file">Unggah gambar</label>
+            <input class="rrui-control rrui-file" id="example-file" type="file" name="gambar" accept="image/*" aria-describedby="example-file-hint">
+            <small class="rrui-hint" id="example-file-hint">Pilih gambar dari perangkat.</small>
+          </div>
+          <div class="rrui-field">
+            <label class="rrui-label" for="disabled-file">Unggah nonaktif</label>
+            <input class="rrui-control rrui-file" id="disabled-file" type="file" disabled>
+          </div>
+        </div>
+      </div>
+      <template data-code="Web Component">&lt;link rel="stylesheet" href="./rr-ui.css"&gt;
 
-&lt;div class=&quot;rrui-field&quot;&gt;
-  &lt;label class=&quot;rrui-label&quot; for=&quot;gambar&quot;&gt;Unggah gambar&lt;/label&gt;
-  &lt;input class=&quot;rrui-control rrui-file&quot; id=&quot;gambar&quot; type=&quot;file&quot;
-    name=&quot;gambar&quot; accept=&quot;image/*&quot;&gt;
-&lt;/div&gt;</code></pre></div><div role="tabpanel" id="file-panel-1" aria-labelledby="file-tab-1" hidden><div class="code-head"><span>Web Component</span><button type="button" class="copy-button" data-copy="file-code-1" aria-label="Salin kode File input Web Component" title="Salin kode File input Web Component">Salin</button></div><pre><code id="file-code-1">&lt;link rel=&quot;stylesheet&quot; href=&quot;./rr-ui.css&quot;&gt;
-
-&lt;script type=&quot;module&quot; src=&quot;./elements.mjs&quot;&gt;&lt;/script&gt;
-&lt;rr-file-input label=&quot;Unggah gambar&quot; name=&quot;gambar&quot; accept=&quot;image/*&quot;&gt;
-&lt;/rr-file-input&gt;</code></pre></div><div role="tabpanel" id="file-panel-2" aria-labelledby="file-tab-2" hidden><div class="code-head"><span>Vue</span><button type="button" class="copy-button" data-copy="file-code-2" aria-label="Salin kode File input Vue" title="Salin kode File input Vue">Salin</button></div><pre><code id="file-code-2">&lt;script setup&gt;
+&lt;script type="module" src="./elements.mjs"&gt;&lt;/script&gt;
+&lt;rr-file-input label="Unggah gambar" name="gambar" accept="image/*"&gt;
+&lt;/rr-file-input&gt;</template>
+      <template data-code="Vue">&lt;script setup&gt;
 import { RrFileInput } from '@riburupa/ui-kit/vue';
 import '@riburupa/ui-kit/rr-ui.css';
 
@@ -103,76 +257,269 @@ function onFile(files) {
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;RrFileInput label=&quot;Unggah gambar&quot; name=&quot;gambar&quot;
-    accept=&quot;image/*&quot; @change=&quot;onFile&quot; /&gt;
-&lt;/template&gt;</code></pre></div></div><p class="copy-status" role="status" aria-live="polite"></p></section>
-<section class="component" id="input"><h2>Text input</h2><p class="component-desc">Masukkan teks dalam form.</p><div class="preview" aria-label="Preview Text input"><span class="section-label">Preview</span><div class="preview-content"><div class="rrui-field"><label class="rrui-label" for="demo-name">Nama</label><input class="rrui-control rrui-input" id="demo-name" placeholder="Nama website"></div></div></div><div class="code-area"><div class="code-toolbar"><span class="section-label">Contoh kode</span><div class="code-tabs" role="tablist" aria-label="Format kode Text input"><button type="button" class="code-tab" role="tab" id="input-tab-0" aria-controls="input-panel-0" aria-selected="true" tabindex="0">HTML</button></div></div><div role="tabpanel" id="input-panel-0" aria-labelledby="input-tab-0" ><div class="code-head"><span>HTML</span><button type="button" class="copy-button" data-copy="input-code-0" aria-label="Salin kode Text input HTML" title="Salin kode Text input HTML">Salin</button></div><pre><code id="input-code-0">&lt;link rel=&quot;stylesheet&quot; href=&quot;./rr-ui.css&quot;&gt;
-
-&lt;div class=&quot;rrui-field&quot;&gt;
-  &lt;label class=&quot;rrui-label&quot; for=&quot;nama&quot;&gt;Nama&lt;/label&gt;
-  &lt;input class=&quot;rrui-control rrui-input&quot; id=&quot;nama&quot;
-    name=&quot;nama&quot; placeholder=&quot;Nama website&quot;&gt;
-&lt;/div&gt;</code></pre></div></div><p class="copy-status" role="status" aria-live="polite"></p></section>
-<section class="component" id="button"><h2>Button</h2><p class="component-desc">Tombol utama dan sekunder.</p><div class="preview" aria-label="Preview Button"><span class="section-label">Preview</span><div class="preview-content"><div class="demo-actions"><button type="button" class="rrui-button rrui-button--primary">Simpan</button><button type="button" class="rrui-button">Batal</button></div></div></div><div class="code-area"><div class="code-toolbar"><span class="section-label">Contoh kode</span><div class="code-tabs" role="tablist" aria-label="Format kode Button"><button type="button" class="code-tab" role="tab" id="button-tab-0" aria-controls="button-panel-0" aria-selected="true" tabindex="0">HTML</button></div></div><div role="tabpanel" id="button-panel-0" aria-labelledby="button-tab-0" ><div class="code-head"><span>HTML</span><button type="button" class="copy-button" data-copy="button-code-0" aria-label="Salin kode Button HTML" title="Salin kode Button HTML">Salin</button></div><pre><code id="button-code-0">&lt;link rel=&quot;stylesheet&quot; href=&quot;./rr-ui.css&quot;&gt;
-
-&lt;button type=&quot;button&quot; class=&quot;rrui-button rrui-button--primary&quot;&gt;Simpan&lt;/button&gt;
-&lt;button type=&quot;button&quot; class=&quot;rrui-button&quot;&gt;Batal&lt;/button&gt;</code></pre></div></div><p class="copy-status" role="status" aria-live="polite"></p></section>
-<section class="component" id="card"><h2>Card</h2><p class="component-desc">Wadah untuk mengelompokkan konten.</p><div class="preview" aria-label="Preview Card"><span class="section-label">Preview</span><div class="preview-content"><article class="rrui-card demo-card"><h3>Web Builder</h3><p>Buat halaman website dari komponen siap pakai.</p></article></div></div><div class="code-area"><div class="code-toolbar"><span class="section-label">Contoh kode</span><div class="code-tabs" role="tablist" aria-label="Format kode Card"><button type="button" class="code-tab" role="tab" id="card-tab-0" aria-controls="card-panel-0" aria-selected="true" tabindex="0">HTML</button></div></div><div role="tabpanel" id="card-panel-0" aria-labelledby="card-tab-0" ><div class="code-head"><span>HTML</span><button type="button" class="copy-button" data-copy="card-code-0" aria-label="Salin kode Card HTML" title="Salin kode Card HTML">Salin</button></div><pre><code id="card-code-0">&lt;link rel=&quot;stylesheet&quot; href=&quot;./rr-ui.css&quot;&gt;
-
-&lt;article class=&quot;rrui-card&quot;&gt;
-  &lt;h3&gt;Web Builder&lt;/h3&gt;
-  &lt;p&gt;Buat halaman website dari komponen siap pakai.&lt;/p&gt;
-&lt;/article&gt;</code></pre></div></div><p class="copy-status" role="status" aria-live="polite"></p></section>
+  &lt;RrFileInput label="Unggah gambar" name="gambar"
+    accept="image/*" @change="onFile" /&gt;
+&lt;/template&gt;</template>
+    </section>
+    <section class="component" id="drop">
+      <h3>Area unggah</h3><p class="component-desc">Ketuk untuk memilih, atau tarik file ke kotak ini. Teksnya selalu bahasa Indonesia.</p>
+      <div class="preview-content">
+        <label class="rrui-drop">
+          <input type="file" name="dokumen" accept="application/pdf" multiple>
+          <strong>Pilih file PDF</strong>
+          <span class="rrui-hint">atau tarik ke sini, maksimal 10 MB</span>
+        </label>
+      </div>
+    </section>
+    <section class="component" id="geser">
+      <h3>Geser dan warna</h3><p class="component-desc">Untuk ukuran, zoom, dan warna.</p>
+      <div class="preview-content">
+        <div class="rrui-stack">
+          <div class="rrui-field">
+            <label class="rrui-label" for="demo-range">Zoom</label>
+            <input class="rrui-range" id="demo-range" type="range" min="1" max="3" step="0.1" value="1.5">
+          </div>
+          <div class="rrui-field">
+            <label class="rrui-label" for="demo-color">Warna tombol</label>
+            <input class="rrui-control rrui-color" id="demo-color" type="color" value="#7c4dff">
+          </div>
+        </div>
+      </div>
+    </section>
+    <h2>Aksi</h2>
+    <section class="component" id="button">
+      <h3>Button</h3><p class="component-desc">Satu tombol utama per bagian. Merah hanya untuk menghapus.</p>
+      <div class="preview-content">
+        <div class="rrui-actions">
+          <button type="button" class="rrui-button rrui-button--primary">Simpan</button>
+          <button type="button" class="rrui-button">Batal</button>
+          <button type="button" class="rrui-button rrui-button--lime">Coba gratis</button>
+          <button type="button" class="rrui-button rrui-button--danger">Hapus</button>
+          <button type="button" class="rrui-button rrui-button--primary" aria-busy="true" disabled>Menyimpan…</button>
+          <button type="button" class="rrui-button" disabled>Nonaktif</button>
+          <button type="button" class="rrui-button rrui-button--icon" aria-label="Tambah"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="salin">
+      <h3>Salin tautan</h3><p class="component-desc">Tautan tetap bisa dibuka, tombolnya menyalin.</p>
+      <div class="preview-content">
+        <div class="rrui-control rrui-group">
+          <a href="https://riburupa.com">riburupa.com</a>
+          <button type="button" class="rrui-button" data-copy-link>Salin</button>
+        </div>
+      </div>
+    </section>
+    <h2>Pesan</h2>
+    <section class="component" id="alert">
+      <h3>Alert</h3><p class="component-desc">Kata pertama menjelaskan jenisnya, jadi tidak bergantung pada warna.</p>
+      <div class="preview-content">
+        <div class="rrui-stack">
+          <p class="rrui-alert">Info: masuk dulu untuk menyimpan perubahan.</p>
+          <p class="rrui-alert rrui-alert--success">Berhasil: bukti transfer terkirim.</p>
+          <p class="rrui-alert rrui-alert--warning">Perhatian: masa tayang berakhir 3 hari lagi.</p>
+          <p class="rrui-alert rrui-alert--danger" role="alert">Gagal: koneksi terputus. Coba lagi.</p>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="toast">
+      <h3>Toast</h3><p class="component-desc">Kabar singkat yang hilang sendiri. Jangan dipakai untuk pesan salah yang perlu dibaca ulang.</p>
+      <div class="preview-content">
+        <button type="button" class="rrui-button" id="demo-toast-button">Tampilkan toast</button>
+        <div class="rrui-toast" id="demo-toast" role="status"></div>
+      </div>
+      <template data-code="JavaScript">const toast = document.getElementById('demo-toast');
+let timer;
+document.getElementById('demo-toast-button').onclick = () =&gt; {
+  toast.textContent = 'Perubahan tersimpan.';
+  clearTimeout(timer);
+  timer = setTimeout(() =&gt; { toast.textContent = ''; }, 5000);
+};</template>
+    </section>
+    <section class="component" id="dialog">
+      <h3>Dialog</h3><p class="component-desc">Tombol Escape menutup dialog, lalu fokus kembali ke tombol pembuka.</p>
+      <div class="preview-content">
+        <button type="button" class="rrui-button" id="demo-dialog-button">Hapus short link</button>
+        <dialog class="rrui-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+          <form method="dialog" class="rrui-stack">
+            <h4 id="demo-dialog-title">Hapus short link ini?</h4>
+            <p>Orang yang membuka rbrp.click/promo akan melihat halaman tidak ditemukan.</p>
+            <div class="rrui-actions">
+              <button class="rrui-button" value="batal" autofocus>Batal</button>
+              <button class="rrui-button rrui-button--danger" value="hapus">Hapus</button>
+            </div>
+          </form>
+        </dialog>
+      </div>
+      <template data-code="JavaScript">const dialog = document.getElementById('demo-dialog');
+document.getElementById('demo-dialog-button').onclick = () =&gt; dialog.showModal();
+dialog.onclose = () =&gt; {
+  if (dialog.returnValue === 'hapus') console.log('Hapus dikonfirmasi');
+};</template>
+    </section>
+    <section class="component" id="progress">
+      <h3>Progress</h3><p class="component-desc">Untuk proses yang lamanya diketahui, atau sisa kuota.</p>
+      <div class="preview-content">
+        <div class="rrui-field">
+          <label class="rrui-label" for="demo-progress">Mengubah halaman 3 dari 10</label>
+          <progress class="rrui-progress" id="demo-progress" value="3" max="10">30%</progress>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="tag">
+      <h3>Tag dan status</h3><p class="component-desc">Label pendek untuk harga, status, atau kategori.</p>
+      <div class="preview-content">
+        <div class="rrui-actions">
+          <span class="rrui-tag">Aktif</span>
+          <span class="rrui-tag rrui-tag--brand">Baru</span>
+          <span class="rrui-tag rrui-tag--muted">Segera hadir</span>
+        </div>
+      </div>
+    </section>
+    <h2>Navigasi</h2>
+    <section class="component" id="navbar">
+      <h3>Navbar</h3><p class="component-desc">Menu turun ke baris baru di layar sempit. Halaman yang dibuka diberi aria-current.</p>
+      <div class="preview-content">
+        <div class="rrui-bar">
+          <a class="rrui-brand" href="https://riburupa.com"><span>Ribu<b>Rupa</b></span></a>
+          <nav aria-label="Contoh menu">
+            <ul class="rrui-links">
+              <li><a href="#navbar" aria-current="page">Tools</a></li>
+              <li><a href="#navbar">Blog</a></li>
+              <li><a href="#navbar">Layanan</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="crumbs">
+      <h3>Breadcrumb</h3><p class="component-desc">Menunjukkan posisi halaman.</p>
+      <div class="preview-content">
+        <nav aria-label="Posisi halaman">
+          <ol class="rrui-crumbs">
+            <li><a href="#crumbs">Beranda</a></li>
+            <li><a href="#crumbs">Tools</a></li>
+            <li aria-current="page">Kalender</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+    <section class="component" id="tabs">
+      <h3>Tab</h3><p class="component-desc">Panah kiri dan kanan memindahkan tab. Butuh elements.mjs.</p>
+      <div class="preview-content">
+        <rr-tabs>
+          <div class="rrui-tabs" role="tablist" aria-label="Kategori tools">
+            <button type="button" class="rrui-tab" role="tab" id="demo-tab-media" aria-controls="demo-panel-media" aria-selected="true">Media</button>
+            <button type="button" class="rrui-tab" role="tab" id="demo-tab-produktif" aria-controls="demo-panel-produktif" aria-selected="false" tabindex="-1">Produktivitas</button>
+          </div>
+          <div class="rrui-card" role="tabpanel" id="demo-panel-media" aria-labelledby="demo-tab-media">Converter gambar dan QR.</div>
+          <div class="rrui-card" role="tabpanel" id="demo-panel-produktif" aria-labelledby="demo-tab-produktif" hidden>PDF dan kalender.</div>
+        </rr-tabs>
+      </div>
+    </section>
+    <h2>Isi</h2>
+    <section class="component" id="card">
+      <h3>Card</h3><p class="component-desc">Wadah untuk mengelompokkan konten.</p>
+      <div class="preview-content">
+        <article class="rrui-card">
+          <h4>Web Builder</h4>
+          <p>Buat halaman website dari komponen siap pakai.</p>
+        </article>
+      </div>
+    </section>
+    <section class="component" id="daftar">
+      <h3>Daftar dan keadaan kosong</h3><p class="component-desc">Saat masih kosong, beri tahu langkah pertamanya.</p>
+      <div class="preview-content">
+        <div class="rrui-stack">
+          <div class="rrui-item">
+            <div><strong>rbrp.click/promo</strong><small>toko-contoh.id/promo</small></div>
+            <div class="rrui-actions"><span class="rrui-tag">Aktif</span><button type="button" class="rrui-button">Ubah</button></div>
+          </div>
+          <div class="rrui-empty">
+            <strong>Belum ada short link</strong>
+            <button type="button" class="rrui-button rrui-button--primary">Bikin short link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="tabel">
+      <h3>Tabel</h3><p class="component-desc">Di HP tabel digeser ke samping, halamannya tidak melebar.</p>
+      <div class="preview-content">
+        <div class="rrui-table-wrap" role="region" aria-label="Riwayat top-up" tabindex="0">
+          <table class="rrui-table">
+            <thead><tr><th scope="col">Tanggal</th><th scope="col">Nominal</th><th scope="col">Status</th><th scope="col" class="rrui-number">RR-P</th></tr></thead>
+            <tbody>
+              <tr><td>2 Jan 2027</td><td>Rp50.000</td><td>Diperiksa</td><td class="rrui-number">50</td></tr>
+              <tr><td>1 Des 2026</td><td>Rp20.000</td><td>Masuk</td><td class="rrui-number">20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="component" id="details">
+      <h3>Buka tutup</h3><p class="component-desc">Untuk tanya jawab atau pengaturan tambahan.</p>
+      <div class="preview-content">
+        <details class="rrui-details">
+          <summary>Apakah file saya diunggah?</summary>
+          <p>Tidak. File diproses di perangkatmu.</p>
+        </details>
+      </div>
+    </section>
+  </div>
 </div>
 <footer><a href="./native.html">Contoh komponen HTML native</a> · <a href="https://github.com/egy2015/RR-UI-KIT#readme" target="_blank" rel="noopener noreferrer">Dokumentasi lengkap di GitHub ↗</a></footer>
 </main>
 <script>
   const root = document.documentElement;
-  for (const [id, attribute] of [['style','ui'], ['theme','theme'], ['accent','accent']]) {
-    document.getElementById(id).addEventListener('change', event => {
-      if (event.target.value) root.dataset[attribute] = event.target.value;
-      else delete root.dataset[attribute];
-    });
+  for (const [id, attribute] of [['style', 'ui'], ['theme', 'theme'], ['accent', 'accent']]) {
+    const select = document.getElementById(id);
+    const apply = () => { if (select.value) root.dataset[attribute] = select.value; else delete root.dataset[attribute]; };
+    select.addEventListener('change', apply);
+    apply(); // browser bisa mengembalikan pilihan lama saat halaman dimuat ulang
   }
-  document.querySelectorAll('[role="tablist"]').forEach(tablist => {
-    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-    function activate(tab, focus = false) {
-      for (const item of tabs) {
-        const selected = item === tab;
-        item.setAttribute('aria-selected', String(selected));
-        item.tabIndex = selected ? 0 : -1;
-        document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-      }
-      if (focus) tab.focus();
+  document.querySelector('.toc details').open = matchMedia('(min-width:1000px)').matches;
+
+  const make = (tag, props = {}, ...children) => {
+    const { data = {}, ...rest } = props;
+    const node = Object.assign(document.createElement(tag), rest);
+    for (const [name, value] of Object.entries(data)) node.setAttribute(name, value);
+    node.append(...children);
+    return node;
+  };
+  async function copy(text, status) {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Berhasil disalin.';
+    } catch {
+      status.textContent = 'Tidak bisa menyalin otomatis. Pilih dan salin secara manual.';
     }
-    tablist.addEventListener('click', event => {
-      const tab = event.target.closest('[role="tab"]');
-      if (tab && tabs.includes(tab)) activate(tab);
-    });
-    tablist.addEventListener('keydown', event => {
-      const index = tabs.indexOf(document.activeElement);
-      if (index < 0) return;
-      let next = index;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      activate(tabs[next], true);
-    });
-  });
-  document.querySelectorAll('[data-copy]').forEach(button => {
-    button.addEventListener('click', async () => {
-      const status = button.closest('.component').querySelector('.copy-status');
-      try {
-        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-        await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
-        status.textContent = 'Kode berhasil disalin.';
-      } catch {
-        status.textContent = 'Tidak bisa menyalin otomatis. Pilih dan salin kode secara manual.';
-      }
-    });
-  });
+  }
+  // Kode contoh diambil dari pratinjaunya sendiri, jadi keduanya tidak bisa berbeda.
+  for (const section of document.querySelectorAll('.component:not([data-no-code])')) {
+    const title = section.querySelector('h3').textContent;
+    const lines = section.querySelector('.preview-content').innerHTML.replace(/=""/g, '').split('\n').filter(line => line.trim());
+    const indent = Math.min(...lines.map(line => line.search(/\S/)));
+    const samples = [['HTML', '<link rel="stylesheet" href="./rr-ui.css">\n\n' + lines.map(line => line.slice(indent)).join('\n')],
+      ...[...section.querySelectorAll('template')].map(template => [template.dataset.code, template.content.textContent])];
+    const status = make('p', { className: 'copy-status', data: { role: 'status' } });
+    const tabs = samples.map(([name], i) => make('button', { type: 'button', className: 'rrui-tab', id: `${section.id}-tab-${i}`, tabIndex: i ? -1 : 0, textContent: name,
+      data: { role: 'tab', 'aria-controls': `${section.id}-panel-${i}`, 'aria-selected': String(!i) } }));
+    const panels = samples.map(([name, code], i) => make('div', { id: `${section.id}-panel-${i}`, hidden: i > 0, data: { role: 'tabpanel', 'aria-labelledby': `${section.id}-tab-${i}` } },
+      make('div', { className: 'code-head' }, name, make('button', { type: 'button', className: 'copy-button', textContent: 'Salin', onclick: () => copy(code, status), data: { 'data-copy': '', 'aria-label': `Salin kode ${title} ${name}` } })),
+      make('pre', { tabIndex: 0, data: { role: 'region', 'aria-label': `Kode ${title} ${name}` } }, make('code', { textContent: code }))));
+    section.append(make('rr-tabs', { className: 'code-area' },
+      make('div', { className: 'code-toolbar' }, make('b', { textContent: 'Contoh kode' }), make('div', { className: 'rrui-tabs', data: { role: 'tablist', 'aria-label': `Format kode ${title}` } }, ...tabs)), ...panels), status);
+  }
+
+  const dialog = document.getElementById('demo-dialog');
+  document.getElementById('demo-dialog-button').onclick = () => dialog.showModal();
+  const toast = document.getElementById('demo-toast');
+  let timer;
+  document.getElementById('demo-toast-button').onclick = () => {
+    toast.textContent = 'Perubahan tersimpan.';
+    clearTimeout(timer);
+    timer = setTimeout(() => { toast.textContent = ''; }, 5000);
+  };
+  document.querySelector('[data-copy-link]').onclick = () => copy('https://riburupa.com', document.querySelector('#salin .copy-status'));
 </script>
 </body></html>

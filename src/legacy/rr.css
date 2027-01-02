@@ -78,6 +78,11 @@
     --field-error: #ffe3e3;
 }
 
+/* Garis kolom isian: kontras minimal 3:1 di semua gaya (sama dengan --rrui-field-line di RR-UI-KIT). */
+:root { --field-line: color-mix(in srgb, var(--text) 58%, transparent); }
+:root:is(:not([data-ui]), [data-ui="brutal"]) { --field-line: light-dark(var(--line), color-mix(in srgb, var(--text) 58%, transparent)); }
+:root[data-ui="outline"] { --field-line: var(--line); }
+
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
@@ -94,8 +99,8 @@ p { margin: 0; }
 /* Layout */
 .rr-shell { width: min(1080px, 100%); margin: 0 auto; padding: 16px 16px 56px; }
 .rr-narrow { width: min(640px, 100%); margin: 0 auto; }
-.rr-stack { display: grid; gap: 20px; }
-.rr-stack-sm { display: grid; gap: 12px; }
+.rr-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.rr-stack-sm { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 
 /* Header brand lockup, sama seperti navbar riburupa.com */
 .rr-bar {
@@ -146,7 +151,7 @@ p { margin: 0; }
 .rr-opt { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
 .rr-field > small, .rr-hint { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
 .rr-input, .rr-field input:not([type=radio]):not([type=checkbox]):not([type=file]), .rr-field textarea, .rr-field select {
-  width: 100%; min-width: 0; padding: 12px 14px; border: var(--bw) solid var(--line); border-radius: var(--radius);
+  width: 100%; min-width: 0; padding: 12px 14px; border: var(--bw) solid var(--field-line); border-radius: var(--radius);
   background: var(--field); color: var(--field-text); font: 600 1rem/1.3 var(--body);
   caret-color: var(--brand-light);
   box-shadow: var(--shadow-sm); transition: transform 0.1s, box-shadow 0.1s;
@@ -159,7 +164,7 @@ p { margin: 0; }
 
 /* Input dengan prefix, mis. https:// atau tree.riburupa.com/ */
 .rr-prefix { border-radius: var(--radius);
-  display: flex; align-items: stretch; border: var(--bw) solid var(--line); background: var(--field); color: var(--field-text);
+  display: flex; align-items: stretch; border: var(--bw) solid var(--field-line); background: var(--field); color: var(--field-text);
   box-shadow: var(--shadow-sm); font-weight: 600;
 }
 .rr-prefix > span { display: flex; align-items: center; padding: 0 10px 0 12px; background: var(--field-prefix); border-right: var(--bw) solid var(--line); color: var(--field-prefix-text); white-space: nowrap; font-size: 0.9rem; }
@@ -178,7 +183,7 @@ p { margin: 0; }
 .rr-btn:hover, .rr-btn:focus-visible { background: var(--brand-light); color: var(--ink); transform: translate(var(--press), var(--press)); box-shadow: var(--shadow-press); }
 .rr-btn:active { transform: translate(calc(var(--press) * 2), calc(var(--press) * 2)); box-shadow: none; }
 .rr-btn:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: var(--shadow-sm); }
-.rr-btn.primary { background: var(--brand); color: var(--accent-text, var(--paper)); }
+.rr-btn.primary { background: var(--brand); color: var(--accent-text, #fff); }
 .rr-btn.primary:hover, .rr-btn.primary:focus-visible { background: var(--brand-light); color: var(--ink); }
 .rr-btn.lime { background: var(--lime); color: var(--ink); }
 .rr-btn.block { width: 100%; }
@@ -187,13 +192,13 @@ p { margin: 0; }
 
 /* Pilihan berbentuk kotak (paket, tema) */
 .rr-choices { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; }
-.rr-choice { border-radius: var(--radius); position: relative; display: grid; gap: 4px; padding: 14px; border: var(--bw) solid var(--line); background: var(--surface-2); cursor: pointer; box-shadow: var(--shadow-sm); transition: transform 0.1s, box-shadow 0.1s; }
+.rr-choice { border-radius: var(--radius); position: relative; display: grid; gap: 4px; padding: 14px; border: var(--bw) solid var(--field-line); background: var(--surface-2); cursor: pointer; box-shadow: var(--shadow-sm); transition: transform 0.1s, box-shadow 0.1s; }
 .rr-choice input { position: absolute; opacity: 0; pointer-events: none; }
 .rr-choice:has(input:checked) { background: var(--lime); color: var(--ink); transform: translate(var(--press), var(--press)); box-shadow: var(--shadow-press); }
 .rr-choice:has(input:focus-visible) { outline: 3px solid var(--brand-light); outline-offset: 3px; }
 
 /* Field salin (URL hasil) */
-.rr-copy { border-radius: var(--radius); display: flex; border: var(--bw) solid var(--line); background: var(--field); color: var(--field-text); box-shadow: var(--shadow-sm); }
+.rr-copy { border-radius: var(--radius); display: flex; border: var(--bw) solid var(--field-line); background: var(--field); color: var(--field-text); box-shadow: var(--shadow-sm); }
 .rr-copy a { flex: 1; min-width: 0; padding: 12px 14px; font-weight: 700; overflow-wrap: anywhere; color: var(--field-text); }
 .rr-copy .rr-btn { box-shadow: none; border-width: 0 0 0 var(--bw); transform: none; }
 
@@ -357,4 +362,3 @@ p { margin: 0; }
   .cp { grid-template-columns: 1fr; justify-items: center; }
   .cp-side { width: 100%; }
 }
-

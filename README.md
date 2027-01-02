@@ -44,6 +44,20 @@ Muat stylesheet dan modul dari lokasi file kit dalam proyek, lalu gunakan elemen
 
 Pilihan juga bisa diatur sebagai properti JavaScript: `document.querySelector('rr-dropdown').options = [{ label: 'Media', value: 'media' }]`. Baca pilihan melalui `dropdown.value`, dan file melalui `fileInput.files`. Event `input` dan `change` dari kontrol native menggelembung seperti biasa. `fileInput.clear()` mengosongkan pilihan. Atribut `name`, `required`, dan `disabled` diteruskan ke kontrol; file input juga mendukung `multiple` dan `accept`. Jangan mengisi konten anak komponen: label dan kontrol dibuat oleh elemen.
 
+## Daftar komponen
+
+Lihat semuanya di https://ui.riburupa.com, lengkap dengan kode yang bisa disalin.
+
+- Form: text input, textarea, dropdown, checkbox dan radio, kartu pilihan, input dengan awalan, pencarian, file input, area unggah, geser dan warna
+- Aksi: button (utama, biasa, lime, hapus, sedang proses, nonaktif, ikon), salin tautan
+- Pesan: alert, toast, dialog, progress, tag
+- Navigasi: navbar, breadcrumb, tab
+- Isi: card, daftar, keadaan kosong, tabel, buka tutup
+
+Hampir semuanya CSS saja. Yang butuh JavaScript: tab memakai `<rr-tabs>` dari `elements.mjs`; dialog dan toast memakai beberapa baris di tab JavaScript pada halaman contoh. `.rrui-toast` harus sudah ada di halaman dengan `role="status"`: isi teksnya untuk menampilkan, kosongkan untuk menyembunyikan.
+
+Aturan yang dijaga: teks minimal 4,5:1, garis kolom isian minimal 3:1 (`--rrui-field-line`), target sentuh 44 px, fokus keyboard terlihat, dan status tidak hanya dibedakan lewat warna. CSS memakai `light-dark()`, `:has()` dan `color-mix()` (browser sejak 2024).
+
 ## Komponen Vue 3
 
 Jika repo kit ini sudah tersedia sebagai dependency lokal atau Git, import wrapper Vue dan stylesheet:
@@ -76,8 +90,9 @@ function onFile(files) {
 
 `src/legacy/rr.css` adalah salinan baseline dari `shorten-and-tree/shared/assets/rr.css` commit sumber yang ditandai di `PROVENANCE.md`. Ia mendefinisikan tujuh gaya (`brutal`, `soft`, `glass`, `minimal`, `outline`, `elegan`, `neon`), tema terang/gelap, aksen, palette dan font. File ini juga berisi reset global dan selector aplikasi lama: **jangan menambahkannya ke aplikasi yang sudah memakai baseline tersebut**. `rr-ui.css` dapat dimuat sesudahnya. Preferensi dan penyimpanannya tetap di aplikasi, bukan di kit.
 
-Buka `examples/index.html` untuk melihat dropdown, file, input, tombol dan kartu pada semua gaya. `npm test` memeriksa kontrak dasar tanpa memasang dependensi. Pengujian browser lintas tema, perangkat nyata dan integrasi aplikasi tetap diperlukan sebelum migrasi.
+Buka `examples/index.html` untuk melihat semua komponen pada tiap gaya, tema, dan aksen. Kode contohnya dibuat dari pratinjau di halaman itu, jadi cukup ubah pratinjaunya. `npm test` memeriksa kontrak dasar tanpa memasang dependensi; `test/browser-smoke.cjs` memeriksa di browser.
 
 ## Adopsi bertahap
 
-Kit ini belum mengganti stylesheet produksi dan belum menjadi paket npm terbitan. Pilih layar per layar, pertahankan kontrak form dan test perilakunya. Komponen kompleks seperti dialog, tooltip dan tab membutuhkan implementasi perilaku dan aksesibilitas terpisah; CSS saja tidak menyediakannya.
+Kit ini belum mengganti stylesheet produksi dan belum menjadi paket npm terbitan. Pilih layar per layar, pertahankan kontrak form dan test perilakunya.
+

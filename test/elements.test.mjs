@@ -95,3 +95,27 @@ test('file input keeps native file control and reflects attributes', () => {
   el.clear();
   assert.equal(el._input.value, '');
 });
+
+test('tabs move with arrow keys, wrap around and show only the selected panel', () => {
+  const Tabs = definitions.get('rr-tabs');
+  const el = new Tabs();
+  const panels = { a: {}, b: {} };
+  const tabs = ['a', 'b'].map(id => {
+    const tab = new FakeElement('button');
+    tab.setAttribute('aria-controls', id);
+    tab.closest = () => tab;
+    return tab;
+  });
+  el.querySelectorAll = () => tabs;
+  const original = document.getElementById;
+  document.getElementById = id => panels[id];
+  el.connectedCallback();
+  let prevented = false;
+  el.onkeydown({ type: 'keydown', key: 'ArrowLeft', target: tabs[0], preventDefault() { prevented = true; } });
+  document.getElementById = original;
+  assert.equal(prevented, true);
+  assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+  assert.equal(tabs[1].focused, true);
+  assert.deepEqual([tabs[0].tabIndex, tabs[1].tabIndex], [-1, 0]);
+  assert.deepEqual([panels.a.hidden, panels.b.hidden], [true, false]);
+});
